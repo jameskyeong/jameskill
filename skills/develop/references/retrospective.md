@@ -158,7 +158,7 @@ Log as a follow-up for the next run? [y/edit/n]
 
 1. **Run only after Verify exits green.** If Verify failed, fix Verify first.
 2. **Check each channel in order:** ADR → rules → glossary (final sweep) → `.out-of-scope/` → checks. Each threshold is decided independently.
-3. **Silent when no.** If no threshold is met, exit with the one-line note and proceed to Finish. Never invent deposits.
+3. **No threshold met:** the channel checks stay silent, but the outcome does not. Say "Retrospective: no compounding-worthy artifacts this session." to the user, log it in the run log, and proceed to Finish. Never invent deposits.
 4. **Propose, never impose.** Each proposal asks `[y/edit/n]`; the user owns the final wording; the agent drafts.
 5. **One proposal at a time**, never batched; each decision is independent.
 6. **Write the accepted deposit immediately.** On `y` or edit-then-`y`, write the file (create or append) and `git add` it; it lands in the same commit as the implementation.

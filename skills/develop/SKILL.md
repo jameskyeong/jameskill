@@ -204,7 +204,7 @@ After Verify, before Finish. Check each channel silently; propose only when its 
 4. **`.out-of-scope/`**: a rejection with a load-bearing reason that a future session will likely re-propose. One file per concept; a deferral is not a rejection.
 5. **Check** (lint rule, hook, test): a mechanical mistake this session. On accept, log `Follow-up:`; it is the next run's first task, never built after Verify.
 
-Propose one at a time, never batched, each `[y/edit/n]`. On accept, write and `git add` the file. If nothing qualifies, say *"Retrospective: no compounding-worthy artifacts this session."*
+Propose one at a time, never batched, each `[y/edit/n]`. On accept, write and `git add` the file. If nothing qualifies, say *"Retrospective: no compounding-worthy artifacts this session."* Either way, log the outcome in the run log.
 
 **Exit gate:** every qualifying channel reached an explicit user decision and accepted deposits are staged, or the one-line note is recorded. No invented deposits.
 

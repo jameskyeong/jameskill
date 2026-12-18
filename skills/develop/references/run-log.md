@@ -14,6 +14,7 @@ Every run keeps one log on disk. Conversation memory does not survive compaction
 - `Ruling: <what> | why: <why> | cost if wrong: <cost>` for every ruling made from Build through Verify.
 - `Ruling (declined to judge): <behavior>: <decision> | why: <why> | cost if wrong: <cost>` for each behavior the reviewer set aside.
 - `Minor (deferred): <finding>` for each Minor review finding left for later.
+- `Retrospective: <each deposit accepted or declined, or "no compounding-worthy artifacts this session">` once, when Retrospective exits; Finish reports it.
 - `Follow-up: <check> (<hook point>)` for each automated check accepted in Retrospective (Channel 5), also written to `$(git rev-parse --git-dir)/develop/follow-ups.md` so the next run's Preflight finds it.
 - `Review snapshot (round N): <tree sha>` before each review round (see `references/peer-review.md`).
 - `Resume check: <n> interfaces confirmed, <m> mismatches` when a plan is resumed.
