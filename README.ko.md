@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <em><a href="https://claude.ai/claude-code">Claude Code</a>용 개발 오케스트레이터</em>
+  <em><a href="https://developers.openai.com/codex">Codex</a>와 <a href="https://claude.ai/claude-code">Claude Code</a>용 개발 오케스트레이터</em>
 </p>
 
 <p align="center">
-  <a href="#설치"><img src="https://img.shields.io/badge/install-claude%20plugin-1a1a1a?style=flat-square" alt="install" /></a>
+  <a href="#설치"><img src="https://img.shields.io/badge/install-codex%20%7C%20claude%20plugin-1a1a1a?style=flat-square" alt="install" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a?style=flat-square" alt="MIT" /></a>
 </p>
 
@@ -146,6 +146,17 @@ flowchart TD
 
 ## 설치
 
+**Codex**
+
+```bash
+codex plugin marketplace add jameskyeong/jameskill
+codex plugin add jsk@jameskill-marketplace
+```
+
+설치한 뒤에는 Codex 세션을 새로 시작해야 합니다. Codex IDE 확장은 플러그인을 불러오지 않으므로 Codex CLI나 ChatGPT 데스크톱 앱에서 쓰세요.
+
+**Claude Code**
+
 ```bash
 claude plugins marketplace add https://github.com/jameskyeong/jameskill.git
 claude plugins install jsk
@@ -154,15 +165,17 @@ claude plugins install jsk
 ## 빠른 시작
 
 ```bash
-/develop add a password-reset flow           # 기능 → DIRECT 또는 PLAN 루트
-/develop fix: login 500s on empty email      # 버그 → DIAGNOSE 루트
-/develop prototype the onboarding layout     # 탐색 → PROTOTYPE 루트
-/develop docs/plans/<github-id>/<feature>.md # 진행 중이던 플랜 이어서 하기
+$jsk:develop add a password-reset flow           # 기능 → DIRECT 또는 PLAN 루트
+$jsk:develop fix: login 500s on empty email      # 버그 → DIAGNOSE 루트
+$jsk:develop prototype the onboarding layout     # 탐색 → PROTOTYPE 루트
+$jsk:develop docs/plans/<github-id>/<feature>.md # 진행 중이던 플랜 이어서 하기
 ```
+
+Claude Code에서는 `$jsk:develop` 대신 `/develop`을 입력합니다.
 
 ## 요구사항
 
-- [Claude Code](https://claude.ai/claude-code)만 있으면 됩니다. `/develop`은 다른 의존성이 없습니다.
+- [Codex CLI](https://developers.openai.com/codex)나 [Claude Code](https://claude.ai/claude-code) 중 하나만 있으면 됩니다. `/develop`은 다른 의존성이 없습니다.
 
 ## 출처
 

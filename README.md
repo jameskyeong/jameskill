@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <em>A self-contained development orchestrator for <a href="https://claude.ai/claude-code">Claude Code</a></em>
+  <em>A self-contained development orchestrator for <a href="https://developers.openai.com/codex">Codex</a> and <a href="https://claude.ai/claude-code">Claude Code</a></em>
 </p>
 
 <p align="center">
-  <a href="#installation"><img src="https://img.shields.io/badge/install-claude%20plugin-1a1a1a?style=flat-square" alt="install" /></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/install-codex%20%7C%20claude%20plugin-1a1a1a?style=flat-square" alt="install" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a?style=flat-square" alt="MIT" /></a>
 </p>
 
@@ -148,6 +148,17 @@ When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hi
 
 ## Installation
 
+**Codex**
+
+```bash
+codex plugin marketplace add jameskyeong/jameskill
+codex plugin add jsk@jameskill-marketplace
+```
+
+Start a new Codex session after installing. The Codex IDE extension does not load plugins; use the Codex CLI or the ChatGPT desktop app.
+
+**Claude Code**
+
 ```bash
 claude plugins marketplace add https://github.com/jameskyeong/jameskill.git
 claude plugins install jsk
@@ -156,15 +167,17 @@ claude plugins install jsk
 ## Quick start
 
 ```bash
-/develop add a password-reset flow           # feature → DIRECT or PLAN route
-/develop fix: login 500s on empty email      # bug → DIAGNOSE route
-/develop prototype the onboarding layout     # exploration → PROTOTYPE route
-/develop docs/plans/<github-id>/<feature>.md # resume a plan mid-flight
+$jsk:develop add a password-reset flow           # feature → DIRECT or PLAN route
+$jsk:develop fix: login 500s on empty email      # bug → DIAGNOSE route
+$jsk:develop prototype the onboarding layout     # exploration → PROTOTYPE route
+$jsk:develop docs/plans/<github-id>/<feature>.md # resume a plan mid-flight
 ```
+
+In Claude Code, type `/develop` in place of `$jsk:develop`.
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/claude-code). `/develop` has no other dependencies.
+- [Codex CLI](https://developers.openai.com/codex) or [Claude Code](https://claude.ai/claude-code). `/develop` has no other dependencies.
 
 ## Credits
 

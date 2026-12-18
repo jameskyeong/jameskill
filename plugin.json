@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jsk",
+  "version": "2.0.0-alpha.27",
+  "description": "A self-contained development orchestrator for Codex and Claude Code (develop)",
+  "author": {
+    "name": "James Kyeong",
+    "email": "jameskyeong@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/jameskyeong/jameskill",
+  "repository": "https://github.com/jameskyeong/jameskill",
+  "license": "MIT"
+}

@@ -4,7 +4,7 @@ import path from 'node:path';
 export const id = 'version-sync';
 
 export const description =
-  'package.json version must match .claude-plugin/marketplace.json metadata.version and every plugin entry.';
+  'package.json version must match .claude-plugin/marketplace.json metadata.version, every plugin entry, and the Codex plugin.json.';
 
 export async function checkRepo(rootDir) {
   const findings = [];
@@ -35,6 +35,14 @@ export async function checkRepo(rootDir) {
         message: `marketplace.json plugins[${pluginEntry.name}].version (${pluginEntry.version}) != package.json version (${pkg.version})`,
       });
     }
+  }
+
+  const codexPlugin = JSON.parse(await fs.readFile(path.join(rootDir, 'plugin.json'), 'utf8'));
+  if (codexPlugin.version !== pkg.version) {
+    findings.push({
+      severity: 'fail',
+      message: `plugin.json version (${codexPlugin.version}) != package.json version (${pkg.version})`,
+    });
   }
 
   return { ok: findings.length === 0, findings };

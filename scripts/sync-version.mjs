@@ -12,3 +12,10 @@ for (const plugin of manifest.plugins) {
 
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 console.log(`Synced ${manifestPath} → ${pkg.version}`);
+
+// Codex reads the portable root manifest.
+const pluginPath = 'plugin.json';
+const plugin = JSON.parse(fs.readFileSync(pluginPath, 'utf8'));
+plugin.version = pkg.version;
+fs.writeFileSync(pluginPath, JSON.stringify(plugin, null, 2) + '\n');
+console.log(`Synced ${pluginPath} → ${pkg.version}`);

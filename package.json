@@ -1,9 +1,9 @@
 {
   "name": "jameskill",
   "version": "2.0.0-alpha.27",
-  "description": "A self-contained development orchestrator for Claude Code (/develop)",
+  "description": "A self-contained development orchestrator for Codex and Claude Code (develop)",
   "scripts": {
-    "version": "node scripts/sync-version.mjs && git add .claude-plugin/marketplace.json",
+    "version": "node scripts/sync-version.mjs && git add .claude-plugin/marketplace.json plugin.json",
     "eval": "node eval/run.mjs",
     "prepublishOnly": "node eval/run.mjs"
   }

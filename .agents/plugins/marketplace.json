@@ -1,0 +1,20 @@
+{
+  "name": "jameskill-marketplace",
+  "interface": {
+    "displayName": "jameskill"
+  },
+  "plugins": [
+    {
+      "name": "jsk",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/jameskyeong/jameskill.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

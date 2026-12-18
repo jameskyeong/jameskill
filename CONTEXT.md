@@ -1,6 +1,6 @@
 # jameskill
 
-Claude Code plugin that provides **develop**, a self-contained development orchestrator, invoked as `/jsk:develop` in Claude Code sessions.
+Codex and Claude Code plugin that provides **develop**, a self-contained development orchestrator, invoked as `$jsk:develop` in Codex sessions and `/jsk:develop` in Claude Code sessions.
 
 ## Language
 
