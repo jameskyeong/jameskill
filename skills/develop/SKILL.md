@@ -27,11 +27,12 @@ This file holds every gate, loop count and stop rule, small enough to survive co
 | Route → PLAN | [`references/planning.md`](references/planning.md) |
 | Route → DIAGNOSE | [`references/diagnosis.md`](references/diagnosis.md) |
 | Route → PROTOTYPE | [`references/prototyping.md`](references/prototyping.md) |
-| Build | [`references/tdd-discipline.md`](references/tdd-discipline.md) + The run log in [`references/planning.md`](references/planning.md) |
-| Peer-review | [`references/peer-review.md`](references/peer-review.md) + [`references/subagent-patterns.md`](references/subagent-patterns.md) |
+| Build | [`references/tdd-discipline.md`](references/tdd-discipline.md) + [`references/run-log.md`](references/run-log.md) |
+| Peer-review | [`references/peer-review.md`](references/peer-review.md) |
 | Verify | [`references/verification.md`](references/verification.md) |
 | Retrospective | [`references/retrospective.md`](references/retrospective.md) |
 | Finish | [`references/finishing.md`](references/finishing.md) |
+| Any other subagent dispatch | [`references/subagent-patterns.md`](references/subagent-patterns.md) |
 
 Running a phase from memory is a gate violation.
 
@@ -62,7 +63,7 @@ Banned in any completion claim; writing one means you have not verified: "should
 | Route (PLAN only) | User confirms plan file |
 | Build (per task) | The project's test command shows no failure beyond the Preflight baseline; every failure named |
 | Peer-review | Every Critical/Important finding addressed or explicitly user-deferred |
-| Verify | lint + typecheck + test + architecture review all green (output observed) AND the UI surface driven, or its absence stated |
+| Verify | lint + typecheck + test all green (output observed) AND the UI surface driven, or its absence stated |
 | Retrospective | Each qualifying channel (ADR / rules / glossary / .out-of-scope/ / checks) reached an explicit user decision |
 | Finish | git status clean after commit AND recorded rulings presented (or "none" stated) |
 
@@ -98,12 +99,12 @@ Every user-facing summary **MUST** gloss non-obvious identifiers on first mentio
 ## Preflight: Environment check
 
 1. **Git repository** (`git rev-parse --git-dir`). Not a repo → **HALT**.
-2. **Test runner**. None → **HALT**: strict TDD needs one; set it up, then re-run `/develop`. Report the command, run it once, and note the failures already present (the baseline).
+2. **Test runner**. None → **HALT**: strict TDD needs one; set it up, then re-run `/develop`. Report the command and run it once to record the failures already present (the baseline). If the harness can run a command in the background, start it there, output to a file, and go on to Clarify; read the baseline before Build starts.
 3. **Type checker** and 4. **linter**, both optional (detection files in `references/verification.md`). None → NOTE: Verify skips it.
 5. **UI surface and driver** (optional; detection table in `references/verification.md`). Report both; a surface without a driver is a NOTE: Verify uses substitute evidence.
 6. **Open follow-ups** in `$(git rev-parse --git-dir)/develop/follow-ups.md`: show them before Clarify; they go first.
 
-**Exit gate:** all checks ran, output observed, no HALT.
+**Exit gate:** all checks ran, output observed (a background baseline run: started, read before Build), no HALT.
 
 ---
 
@@ -116,6 +117,7 @@ Invoked with a plan file path (`docs/plans/<github-id>/*.md`) → skip Clarify a
 - Scan `.out-of-scope/` first, if present. Read the glossary (`GLOSSARY.md`, else `CONTEXT.md`), if present, and challenge language that conflicts with it; propose a glossary entry **inline** the moment a term resolves.
 - **Checklist**, all five: scope boundaries, edge cases, term definitions, conflicts with existing code, success criteria and anti-goals (which test proves it, at **which seam**, each seam noted with what it catches, misses, and its speed; Build tests only at agreed seams).
 - **Approaches:** at checklist zero, 2-3 structurally different approaches with trade-offs, recommendation first (one viable → say why the others are not). No plan, routing or code before the user chooses.
+- **Fast lane:** when at most one open decision remains and one approach is clearly right, send the approach, the playback and the confirmation question in one message; the user's yes both chooses and confirms.
 
 **Exit gate:** zero remaining ambiguities, approach chosen, a playback shown (`You decided:` / `My call:` / `Review focus:` lines; off PLAN it is saved in the run file as the spec), and the user explicitly confirms **"All ambiguities resolved, approach chosen. Proceed?"** Skip only when the user says "skip clarify", "requirements are clear", or "skip brainstorming"; never on the agent's own judgment. On a new project, a skip still states the build choices in one line.
 
@@ -168,7 +170,7 @@ Per unit of work (one PLAN task, or the whole DIRECT change):
 3. **REFACTOR:** with tests green, clean up; run after each change; revert a refactor that breaks a test.
 4. **Repeat** for the next behavior.
 
-**Exit gate:** the project's test command shows no failure beyond the Preflight baseline, output directly observed; every failure is named (a slow suite may run a disclosed subset). No skipped or commented-out tests, no "TODO: add test later".
+**Exit gate:** the project's test command shows no failure beyond the Preflight baseline, output directly observed; every failure is named. A suite whose baseline run took over 2 minutes may run a disclosed subset per task (the changed area's tests, never just the new test file); the full suite then runs at Verify. No skipped or commented-out tests, no "TODO: add test later".
 
 ---
 
@@ -176,7 +178,7 @@ Per unit of work (one PLAN task, or the whole DIRECT change):
 
 1. **Diff to a scratch file, working tree included:** `git add -N <new files>`, then `git diff BASE > <scratch>`. Do not dispatch on an empty diff, or when `git merge-base --is-ancestor BASE HEAD` fails.
 2. **Dispatch a fresh reviewer**, a named agent type, never a fork (it inherits this conversation and ignores the model override). The first review runs on the most capable tier; re-review rounds on mid tier. A re-review judges only the fix diff since the last round's snapshot (`references/peer-review.md`). No reviewer dispatchable at all → a labeled, logged self-review, disclosed at Finish. Use the prompt template in `references/peer-review.md`; pass the spec, the diff and the rule files covering the changed paths **by path**. Log each line it declined to judge as a `Ruling:`.
-3. **Triage:** **Critical** → fix now through the Build loop, then re-review. **Important** → fix unless the user explicitly defers. **Minor** → note, do not block. Push back on a wrong finding with reasoning; never agree performatively.
+3. **Triage:** **Critical** → fix now through the Build loop. **Important** → fix the same way unless the user explicitly defers. Any fix → re-review of the fix diff. **Minor** → note, do not block. Push back on a wrong finding with reasoning; never agree performatively.
 
 **Circuit breaker: count fix → re-review rounds.** After the third round that still leaves Critical/Important findings, STOP: no round four. Hand the user the remaining findings and what was attempted, to rule on each (fix now / defer / reject).
 
@@ -186,7 +188,7 @@ Per unit of work (one PLAN task, or the whole DIRECT change):
 
 ## Verify: Comprehensive confirmation
 
-Run and read: (1) type checking and (2) lint, if present; (3) the full test suite (if it cannot run here, say so; it then runs before Finish or in CI); (4) architecture review of the changed files: single responsibility, naming conventions, dead code; (5) the UI surface, driven with Preflight's driver, or its absence stated.
+Run and read: (1) type checking and (2) lint, if present; (3) the full test suite (if it cannot run here, say so; it then runs before Finish or in CI); (4) the UI surface, driven with Preflight's driver, or its absence stated. Checks 1-3 are independent: start them together, each writing to its own file, then read each. Code structure was judged in Peer-review; Verify does not re-review it.
 
 **Exit gate:** every check green (tests: nothing beyond the baseline) with output observed; no warning accepted without justification; "all checks pass" only after listing what ran and what it printed.
 
