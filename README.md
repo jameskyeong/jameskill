@@ -152,7 +152,7 @@ When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hi
 
 ```bash
 codex plugin marketplace add jameskyeong/jameskill
-codex plugin add jsk@jameskill-marketplace
+codex plugin add jameskill@jameskill-marketplace
 ```
 
 Start a new Codex session after installing. The Codex IDE extension does not load plugins; use the Codex CLI or the ChatGPT desktop app.
@@ -161,19 +161,19 @@ Start a new Codex session after installing. The Codex IDE extension does not loa
 
 ```bash
 claude plugins marketplace add https://github.com/jameskyeong/jameskill.git
-claude plugins install jsk
+claude plugins install jameskill
 ```
 
 ## Quick start
 
 ```bash
-$jsk:develop add a password-reset flow           # feature → DIRECT or PLAN route
-$jsk:develop fix: login 500s on empty email      # bug → DIAGNOSE route
-$jsk:develop prototype the onboarding layout     # exploration → PROTOTYPE route
-$jsk:develop docs/plans/<github-id>/<feature>.md # resume a plan mid-flight
+$jameskill:develop add a password-reset flow           # feature → DIRECT or PLAN route
+$jameskill:develop fix: login 500s on empty email      # bug → DIAGNOSE route
+$jameskill:develop prototype the onboarding layout     # exploration → PROTOTYPE route
+$jameskill:develop docs/plans/<github-id>/<feature>.md # resume a plan mid-flight
 ```
 
-In Claude Code, type `/develop` in place of `$jsk:develop`.
+In Claude Code, type `/develop` in place of `$jameskill:develop`.
 
 ## Requirements
 

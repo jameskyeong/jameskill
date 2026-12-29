@@ -10,7 +10,7 @@
   },
   "plugins": [
     {
-      "name": "jsk",
+      "name": "jameskill",
       "source": {
         "source": "url",
         "url": "https://github.com/jameskyeong/jameskill.git"
@@ -19,5 +19,8 @@
       "version": "2.1.0",
       "strict": true
     }
-  ]
+  ],
+  "renames": {
+    "jsk": "jameskill"
+  }
 }

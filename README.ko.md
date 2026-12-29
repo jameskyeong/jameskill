@@ -150,7 +150,7 @@ flowchart TD
 
 ```bash
 codex plugin marketplace add jameskyeong/jameskill
-codex plugin add jsk@jameskill-marketplace
+codex plugin add jameskill@jameskill-marketplace
 ```
 
 설치한 뒤에는 Codex 세션을 새로 시작해야 합니다. Codex IDE 확장은 플러그인을 불러오지 않으므로 Codex CLI나 ChatGPT 데스크톱 앱에서 쓰세요.
@@ -159,19 +159,19 @@ codex plugin add jsk@jameskill-marketplace
 
 ```bash
 claude plugins marketplace add https://github.com/jameskyeong/jameskill.git
-claude plugins install jsk
+claude plugins install jameskill
 ```
 
 ## 빠른 시작
 
 ```bash
-$jsk:develop add a password-reset flow           # 기능 → DIRECT 또는 PLAN 루트
-$jsk:develop fix: login 500s on empty email      # 버그 → DIAGNOSE 루트
-$jsk:develop prototype the onboarding layout     # 탐색 → PROTOTYPE 루트
-$jsk:develop docs/plans/<github-id>/<feature>.md # 진행 중이던 플랜 이어서 하기
+$jameskill:develop add a password-reset flow           # 기능 → DIRECT 또는 PLAN 루트
+$jameskill:develop fix: login 500s on empty email      # 버그 → DIAGNOSE 루트
+$jameskill:develop prototype the onboarding layout     # 탐색 → PROTOTYPE 루트
+$jameskill:develop docs/plans/<github-id>/<feature>.md # 진행 중이던 플랜 이어서 하기
 ```
 
-Claude Code에서는 `$jsk:develop` 대신 `/develop`을 입력합니다.
+Claude Code에서는 `$jameskill:develop` 대신 `/develop`을 입력합니다.
 
 ## 요구사항
 

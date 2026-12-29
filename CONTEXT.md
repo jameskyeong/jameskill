@@ -1,13 +1,13 @@
 # jameskill
 
-Codex and Claude Code plugin that provides **develop**, a self-contained development orchestrator, invoked as `$jsk:develop` in Codex sessions and `/jsk:develop` in Claude Code sessions.
+Codex and Claude Code plugin that provides **develop**, a self-contained development orchestrator, invoked as `$jameskill:develop` in Codex sessions and `/jameskill:develop` in Claude Code sessions.
 
 ## Language
 
 ### Orchestration
 
 **Develop**:
-The development orchestrator skill (`/jsk:develop`). Takes raw requirements through a disciplined pipeline — clarify → route → build → review → verify → finish — to produce production-grade code. The router branches 4-way: **DIRECT** / **PLAN** for feature work, **DIAGNOSE** for bugs, **PROTOTYPE** for throwaway exploration. Each phase hardens the work one pass at a time — no phase boundary is crossed on soft language.
+The development orchestrator skill (`/jameskill:develop`). Takes raw requirements through a disciplined pipeline — clarify → route → build → review → verify → finish — to produce production-grade code. The router branches 4-way: **DIRECT** / **PLAN** for feature work, **DIAGNOSE** for bugs, **PROTOTYPE** for throwaway exploration. Each phase hardens the work one pass at a time — no phase boundary is crossed on soft language.
 _Avoid_: workflow (ambiguous — see Flagged Ambiguities), temper (v1 name, retired), forge (v2.0 name, retired), powertasking (alpha.11–16 name, retired — ADR 0015)
 
 **Cross-cutting verify gate**:
