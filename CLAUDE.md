@@ -3,11 +3,11 @@
 A self-contained development orchestrator for Codex and Claude Code. Built on two pillars:
 
 1. **`/develop`** — signature skill. Self-contained development orchestrator with auto-routing. One command drives the full flow.
-2. **Compound engineering, in one skill** — every session deposits durable artifacts in the repo across seven channels: plan files (auto, PLAN route), regression tests (auto, DIAGNOSE route), the domain glossary (inline, the moment a term resolves), ADRs / discipline rules / `.out-of-scope/` rejection records / automated-check follow-ups (auto-prompted by the Retrospective phase). Bundled into one orchestrator — no skill composition required. The codebase gets *easier to work in* over time.
+2. **Compound engineering, in one skill** — every session deposits durable artifacts in the repo across seven channels: plan files (auto, PLAN route), regression tests (auto, DIAGNOSE route), the domain glossary (inline, the moment a term resolves), ADRs / discipline rules / `.out-of-scope/` rejection records / automated-check follow-ups (written by the Retrospective phase). Bundled into one orchestrator — no skill composition required. The codebase gets *easier to work in* over time.
 
 ## Skill
 
-- **`/develop`** — Self-contained development orchestrator: clarify → route → build-with-tests → review → verify → **retrospective** → finish. 4-way router (DIRECT/PLAN for features, DIAGNOSE for bugs, PROTOTYPE for throwaway exploration). Strict TDD, relentless clarification, no-soft-language verification at every phase boundary. Retrospective proposes ADR / references / CONTEXT.md / `.out-of-scope/` deposits when the session produced learnings worth keeping (glossary terms also deposit inline the moment they resolve). **Tracker-free** — never reads or writes Notion.
+- **`/develop`** — Self-contained development orchestrator: clarify → route → build-with-tests → review → verify → **retrospective** → finish. 4-way router (DIRECT/PLAN for features, DIAGNOSE for bugs, PROTOTYPE for throwaway exploration). Strict TDD, relentless clarification, no-soft-language verification at every phase boundary. Retrospective writes ADR / references / CONTEXT.md / `.out-of-scope/` deposits when the session produced learnings worth keeping (glossary terms also deposit inline the moment they resolve). **Tracker-free** — never reads or writes Notion.
 
 ## Configuration
 

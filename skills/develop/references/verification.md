@@ -64,14 +64,14 @@ The exit code, the summary line, and every search hit are what "read the output"
 - **Acceptable:** "I ran `git rev-parse --git-dir` and observed `.git`. I read `package.json` and saw `\"test\": \"vitest\"`."
 
 ### Clarify
-- **Verify:** ambiguity checklist at 0 items, playback shown (`You decided:` / `My call:` / `Review focus:` lines), user's confirmation quoted.
+- **Verify:** ambiguity checklist at 0 items, playback shown (`You decided:` / `My call:` / `Not doing:` / `Review focus:` lines), user's confirmation quoted.
 - **Forbidden:** "requirements seem clear enough."
 - **Acceptable:** "Ambiguity checklist after iteration 3: 0 items. Playback shown (3 decided by you, 2 my calls, 1 review focus). User confirmed: 'yes, proceed.'"
 
 ### Route (PLAN only)
-- **Verify:** plan file path, user's confirmation quoted.
+- **Verify:** plan file path, and the plan compared with the confirmed playback.
 - **Forbidden:** "the plan looks reasonable."
-- **Acceptable:** "Plan written at `docs/plans/<github-id>/<slug>.md`. User confirmed: 'good, go ahead.'"
+- **Acceptable:** "Plan written at `docs/plans/<github-id>/<slug>.md`. Checked against the playback: no departures."
 
 ### Build (per task)
 - **Verify:** the failing test now passes, and the project's test command shows no failure beyond the Preflight baseline; every failure it shows is named. Quote the runner's summary line and the specific test's name and status.
@@ -84,7 +84,7 @@ The exit code, the summary line, and every search hit are what "read the output"
 - **Acceptable:** "Critical: src/auth.ts:42, fixed in commit `<sha>`, re-ran tests, observed `Tests: 47 passed`. Important: src/auth.ts:88, user deferred to follow-up issue."
 
 ### Verify
-- **Verify:** typecheck (if available), lint (if available), full test suite, **and the UI surface driven** (if Preflight found one), every check green. Start the independent checks together, each writing to its own file. One line per check: command and observed summary line.
+- **Verify:** typecheck (if available), lint (if available), full test suite, **and the UI surface driven** (if Preflight found one), every check green. If a skill named `verify` is available from the user or the repo, invoke it: it knows this project's launch commands, accounts and devices, and its procedure replaces the generic driver steps. Quote what it observed. Start the independent checks together, each writing to its own file. One line per check: command and observed summary line.
 - **Forbidden:** "all checks pass"; stopping at terminal checks when Preflight reported a driver (a component can pass every unit test and still render blank).
 - **Acceptable:**
   > Ran `tsc --noEmit`. Observed: no output (success).
@@ -94,7 +94,7 @@ The exit code, the summary line, and every search hit are what "read the output"
 - **Acceptable (no surface):** the UI line is replaced by "No UI surface: the CLI was run against a sample input; observed <output>.".
 
 ### Finish
-- **Verify:** `git status` shows the intended state (clean if committed; expected uncommitted files if Keep branch); rulings presented (or "No rulings this session" stated); the user's branch choice restated.
+- **Verify:** `git status` shows the intended state (clean if committed; expected uncommitted files if Keep branch); rulings presented (or "No rulings this session" stated); the branch choice restated with its source (the user's answer, or the standing instruction by file).
 - **Forbidden:** "branch is ready."
 - **Acceptable:** "Ran `git status`. Observed: `nothing to commit, working tree clean`. User chose: 'open PR'."
 

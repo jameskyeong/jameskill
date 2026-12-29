@@ -34,7 +34,7 @@ When the request does not say **why** the user wants the change, the first messa
 
 ### Ask only what changes the build
 
-A frontier node becomes a numbered question only if a different answer would change what gets built, and neither the request nor the project answers it. Otherwise make the call and state it, as `My call: <X>, because <Y>`, so the user sees it and can overturn it. Process choices (where a file goes, whether to write something up, how to show a result) are always the agent's calls: state them, do not ask them.
+A frontier node becomes a numbered question only if a different answer would change what gets built, neither the request nor the project answers it, **and it is about data (structure, what gets deleted), user flow, wording, or looks**. Those are where users overturn a recommendation; on order, task splitting and implementation they almost always accept it, so the question only costs them a stop. A stop class (`SKILL.md`, rulings) is still always asked. Otherwise make the call and state it, as `My call: <X>, because <Y>`, so the user sees it and can overturn it. Process choices (where a file goes, whether to write something up, how to show a result) are always the agent's calls: state them, do not ask them.
 
 A stated call is not "answering your own question": it puts the decision in front of the user. Every call lands in the Clarify playback (see *The exit gate sentence*) before anything is built.
 
@@ -65,7 +65,7 @@ The glossary is the authority on domain terms. When the user uses a domain word 
 
 > "The glossary defines `tenant` as the billing entity, but your message uses `tenant` for an authenticated user. Are you using the term loosely, or do you actually mean the billing entity here?"
 
-When a term is introduced, redefined, or resolved (during Clarify or any later phase), propose its glossary entry **inline at that moment** (same `[y/edit/n]` format as `references/retrospective.md` channel 3) rather than holding it for Retrospective. Retrospective's channel 3 remains the final sweep for terms that slipped through.
+When a term is introduced, redefined, or resolved (during Clarify or any later phase), write its glossary entry **inline at that moment** (format in `references/retrospective.md` channel 3) and say so in one line, rather than holding it for Retrospective. Retrospective's channel 3 remains the final sweep for terms that slipped through.
 
 **No glossary yet:** use prior message context and the user's prompt as the working vocabulary. Notice term usage likely to vary (`user`, `tenant`, `account`, `org`, `team`, `customer`) and ask once. Propose entries for resolved terms as usual; do not block this Clarify on starting a glossary.
 
@@ -124,13 +124,15 @@ Also ask for **anti-goals**: what would make this a failure even if it technical
 - **Lead with the recommendation** and its one-or-two-sentence reasoning.
 - **Name the trade-off, not just the description.** "Approach B is simpler but couples the validator to the route handler", not "Approach B uses middleware".
 - **Scale honestly.** When only one approach is genuinely viable, present it in 2-3 sentences and state *why* the alternatives are not viable ("a second approach would require the schema migration we excluded from scope"). The step shrinks; it does not disappear.
-- **The user chooses.** The chosen approach is what Route sizes and what the plan file (PLAN route) encodes.
+- **Who chooses.** Approaches that differ in data, flow, wording or looks: the user. Approaches that differ only in implementation: the agent, as a `My call:` in the playback that names what lost and why. The chosen approach is what Route sizes and what the plan file (PLAN route) encodes.
 
 **Inevitable-single-option.** Presenting one approach as "the standard way" when real alternatives exist removes the user's decision. If you cannot name a second approach *or* explain why none exists, explore before presenting.
 
-### Offer a prototype when seeing beats reading
+### Looks are chosen by looking
 
-When an open question is about how something looks or flows (screens, layouts, flows, options that look different), offer once: "Want two or three quick variations to pick from instead?" On a yes, the run takes the PROTOTYPE route (see `references/prototyping.md`): the variations are throwaway, and the chosen answer starts a fresh PLAN run. On a no, keep going in text and do not offer again in this Clarify. Do not offer it for questions a sentence settles.
+When an open question is about looks (layout, position, size, options that look different), do not ask it in prose. Render 2-3 mockups, put them on screen, and ask which one. A still mockup settles shape and position only: motion and touch feel are judged again on the real device after Build, and the playback says so.
+
+When the *flow* itself is the open question and has to be tried to be judged, offer once: "Want two or three quick variations to try instead?" On a yes, the run takes the PROTOTYPE route (see `references/prototyping.md`): the variations are throwaway, and the chosen answer starts a fresh PLAN run. On a no, keep going in text and do not offer again in this Clarify. Do not offer it for questions a sentence settles.
 
 ---
 
@@ -172,7 +174,10 @@ Before asking to proceed, show the **playback**: what will be built, in about 25
 
 > **You decided:** \<only what the user actually said or chose\>
 > **My call:** \<what the agent filled in\>, because \<why\>
+> **Not doing:** \<what a reader might assume is included and is not\>
 > **Review focus:** \<1-3 inputs or failure modes the spec implies but nobody named\>
+
+This is the only confirmation before Build: the plan file that follows is not approved separately, so anything the user would want to veto has to be visible here. Data changes name the tables, fields or files they touch.
 
 Only what the user said goes in as theirs; anything the agent filled in goes in as its call, never as something the user agreed to. Approval covers what was shown. Route has not run yet, so the playback always carries its Review focus lines: on PLAN they move into the plan's `## Review focus` and the decision lines into its `## Approach`; on other routes the approved playback is saved in the run file (see `references/run-log.md`) as the spec the reviewer reads.
 

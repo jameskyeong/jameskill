@@ -66,7 +66,7 @@ The rule applies at every phase boundary:
 - **Build:** gloss test names and newly introduced identifiers in RED / GREEN / REFACTOR summaries.
 - **Peer-review:** gloss symbols in severity claims, or the severity is unparseable.
 - **DIAGNOSE:** gloss each link of an identifier chain in root-cause explanations.
-- **Retrospective:** gloss in the deposit proposal *and* in the prose around it.
+- **Retrospective:** gloss in the deposit *and* in the prose around it.
 - **Finish:** no gloss in the commit subject line (project convention), but the user-facing summary around the commit is glossed.
 
 ```

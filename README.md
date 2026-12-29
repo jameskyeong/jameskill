@@ -39,7 +39,7 @@ flowchart TD
     D -->|"open design question"| H["PROTOTYPE<br/>time-boxed variations, relaxed TDD"]
     E & F & G --> I["Peer-review<br/>a fresh subagent reads the diff"]
     I --> J["Verify<br/>run it and observe the output"]
-    J --> K["Retrospective<br/>propose what is worth keeping"]
+    J --> K["Retrospective<br/>write down what is worth keeping"]
     K --> L["Finish<br/>commit, then you pick: merge, PR or keep the branch"]
     H --> M["You decide<br/>Discard (default), Promote to a fresh PLAN run, or Re-Clarify"]
 ```
@@ -68,7 +68,7 @@ flowchart LR
         W1["Plan files<br/>PLAN route"]
         W2["Regression tests<br/>DIAGNOSE route"]
     end
-    subgraph P ["Proposed, kept only if you accept"]
+    subgraph P ["Written when it clears the bar"]
         P1["Glossary entries<br/>the moment a term settles"]
         P2["ADRs"]
         P3["Discipline rules"]
@@ -86,13 +86,13 @@ flowchart LR
 |---|---|---|
 | **Plan files** | Auto — PLAN route writes `docs/plans/<github-id>/<feature>.md` | Resumable contracts. `/develop docs/plans/<github-id>/<feature>.md` re-enters from the first incomplete task across sessions. |
 | **Regression tests** | Auto — DIAGNOSE route adds the *minimized* reproduction test to the suite permanently | Bugs compound into protection. The net grows with every fix. |
-| **Domain glossary** | Inline — a glossary entry (`GLOSSARY.md`, or an existing `CONTEXT.md`) is proposed the moment a term resolves, in any phase; Retrospective sweeps for stragglers | Language stays consistent across sessions and contributors. |
-| **ADRs** | Auto-prompted — **Retrospective phase** proposes an ADR when a decision passes the triple gate (hard to reverse · surprising without context · real trade-off) | Decision history accumulates in `docs/adr/`. Future sessions know *why*. |
-| **Discipline rules** | Auto-prompted — Retrospective proposes an append to the repo's own rule files (e.g. `.claude/rules/<area>.md`) when a new failure mode surfaces | In-repo, editable discipline the next review enforces. Not vendor-locked. |
-| **Rejection records** | Auto-prompted — Retrospective proposes a `.out-of-scope/<concept>.md` when the user rejects a proposal with a load-bearing reason | Clarify reads them at session start — rejected ideas stop getting re-proposed. |
-| **Automated checks** | Auto-prompted — Retrospective proposes a lint rule, hook, or test when a mistake this session was mechanical; accepted checks become the next run's first task | Mechanical mistakes stop needing a reviewer. |
+| **Domain glossary** | Inline — a glossary entry (`GLOSSARY.md`, or an existing `CONTEXT.md`) is written the moment a term resolves, in any phase; Retrospective sweeps for stragglers | Language stays consistent across sessions and contributors. |
+| **ADRs** | Auto — **Retrospective phase** writes an ADR when a decision passes the triple gate (hard to reverse · surprising without context · real trade-off) | Decision history accumulates in `docs/adr/`. Future sessions know *why*. |
+| **Discipline rules** | Auto — Retrospective appends to the repo's own rule files (e.g. `.claude/rules/<area>.md`) when a new failure mode surfaces | In-repo, editable discipline the next review enforces. Not vendor-locked. |
+| **Rejection records** | Auto — Retrospective writes a `.out-of-scope/<concept>.md` when the user rejects a proposal with a load-bearing reason | Clarify reads them at session start — rejected ideas stop getting re-proposed. |
+| **Automated checks** | Auto — Retrospective logs a lint rule, hook, or test when a mistake this session was mechanical; it becomes the next run's first task | Mechanical mistakes stop needing a reviewer. |
 
-The Retrospective phase runs between Verify and Finish, checks each channel against a threshold, and proposes deposits one at a time. Silent exit when no channel qualifies — performative deposits are explicitly rejected. See [ADR 0007](docs/adr/0007-retrospective-phase.md).
+The Retrospective phase runs between Verify and Finish, checks each channel against a threshold, and writes what qualifies without stopping you. Lessons about the code go to the repo; how you personally like to work stays in your own files. Finish quotes every sentence added to a shared file, so nothing lands unseen. See [ADR 0007](docs/adr/0007-retrospective-phase.md) and [ADR 0017](docs/adr/0017-one-confirmation-before-build.md).
 
 </details>
 
@@ -114,7 +114,7 @@ flowchart TD
     Q3 -->|"bigger"| PRD["Split it into a PRD<br/>and several sessions"]
 ```
 
-When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hidden dependencies stops at a clean point, writes a plan file for the rest, and continues as PLAN once you confirm.
+When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hidden dependencies stops at a clean point, writes a plan file for the rest, and continues as PLAN.
 
 <details>
 <summary><b>What each route does differently</b></summary>
@@ -122,7 +122,7 @@ When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hi
 | Route | When | Phase shape | Why it's different |
 |---|---|---|---|
 | **DIRECT** | Small contained change. 1-4 commits, tightly-grouped files. | Build → Peer-review → Verify → Retrospective → Finish | Skips plan file. No ceremony for a one-shot change. |
-| **PLAN** | Medium feature. 5-15 commits, 2-4 files with shared state. | Plan file → user confirms → sequential Build | Plan file becomes the contract; cross-session pickup runs off it. |
+| **PLAN** | Medium feature. 5-15 commits, 2-4 files with shared state. | Plan file → sequential Build | Plan file becomes the contract; cross-session pickup runs off it. |
 | **DIAGNOSE** | Bug-first work. Reproduction steps, error messages, "it's broken". | Reproduce → Minimize → Investigate → Fix → Regression-prevent | The reproduction test is written *first* and stays in the suite as the regression net. |
 | **PROTOTYPE** | Throwaway exploration. "How should this look", "try a few approaches". | Time-boxed variations (relaxed TDD) → user reviews → Discard or Promote | TDD is intentionally relaxed. Prototype code parks under `prototype/<name>` as a primary source — never merged. Promote = restart as a fresh PLAN run, not a graduation. |
 
@@ -139,7 +139,7 @@ When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hi
 - **Strict TDD** — RED → GREEN → REFACTOR for every unit. No skipped tests, no commented-out tests, no "TODO: add test later". Tests must be falsifiable: name the production change that would break each one.
 - **Independent peer-review subagent** — fresh perspective on the diff, free from author recency bias, with a built-in 12-smell baseline and a 3-round fix-loop circuit breaker.
 - **Autonomous where it's safe** — from Build through Verify, non-catastrophic calls are decided and logged as rulings instead of stalling the session; irreversible or security-sensitive decisions still stop and ask.
-- **Retrospective** — proposes ADR / rule / glossary / `.out-of-scope/` / automated-check deposits when the session produced learnings worth keeping. Silent exit otherwise.
+- **Retrospective** — writes ADR / rule / glossary / `.out-of-scope/` / automated-check deposits when the session produced learnings worth keeping, and quotes the shared ones in the final report. Silent exit otherwise.
 - **Branch finish is explicit** — local merge / open PR / keep branch. Discard never appears on the menu: it runs only on explicit request, gated on typing the word `discard`.
 
 > Decision history: [ADR 0001](docs/adr/0001-self-contained-orchestrator.md) (self-contained), [ADR 0005](docs/adr/0005-forge-depth-references.md) (depth via references), [ADR 0006](docs/adr/0006-forge-route-expansion.md) (DIAGNOSE + PROTOTYPE), [ADR 0007](docs/adr/0007-retrospective-phase.md) (Retrospective).

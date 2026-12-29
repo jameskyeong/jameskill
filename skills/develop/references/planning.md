@@ -1,8 +1,8 @@
 # PLAN Routing Discipline: Plan Files as Contracts
 
-The non-negotiable: **a plan file is a contract, not a wish list.** It is the artifact the user confirmed and the artifact Build executes against.
+The non-negotiable: **a plan file is a contract, not a wish list.** It encodes the playback the user confirmed, and it is the artifact Build executes against. The plan file itself is not approved separately: the user reads it if they want to, and Build does not wait.
 
-**Plan as contract.** When execution diverges from the plan, stop and update the plan; do not silently drift. The update is short ("Task 4 reworked: the cleaner shape turned out to be X instead of Y. User confirmed at <timestamp>."). If the executed diff diverges from the plan and the plan was not updated to match, Finish surfaces the divergence as a decision point, typically Keep branch rather than Local merge. Abandoning the work entirely is never offered; it goes through the request-only discard gate in `references/finishing.md`.
+**Plan as contract.** When execution diverges from the plan, stop and update the plan; do not silently drift. The update is short ("Task 4 reworked: the cleaner shape turned out to be X instead of Y. Ruling, <timestamp>."). If the executed diff diverges from the plan and the plan was not updated to match, Finish surfaces the divergence as a decision point, typically Keep branch rather than Local merge. Abandoning the work entirely is never offered; it goes through the request-only discard gate in `references/finishing.md`.
 
 ---
 
@@ -78,7 +78,7 @@ BASE: <docs-checkpoint sha>
 
 A reference to another task goes through that task's **Interfaces** block ("uses `validateToken` from Task 2's Interfaces"), not a copy of its code and never "similar to Task N". The plan is finished only when every task could be executed by someone with no access to the planning conversation.
 
-**Docs checkpoint.** After the user confirms the plan, commit uncommitted documentation before building:
+**Docs checkpoint.** Once the plan is written and self-reviewed, commit uncommitted documentation before building:
 
 ```bash
 git add <doc paths> && git commit -m "docs: capture context for <feature>" -- <doc paths>
@@ -177,14 +177,16 @@ After Finish, do not delete the plan file from `docs/plans/`: it records how thi
 
 The Route → PLAN exit gate per the SKILL.md table:
 
-> **Route (PLAN only): User confirms plan file.**
+> **Route (PLAN only): plan file written, self-reviewed, and true to the confirmed playback.**
 
 In evidence form:
 
-> Plan written at `docs/plans/<github-id>/<slug>.md`. User confirmed: "`<exact user quote>`."
+> Plan written at `docs/plans/<github-id>/<slug>.md`. Checked against the playback: `<no departures | the departure, and the user's answer on it>`.
+
+A departure is a change to data, flow, wording, looks or scope that the playback did not show. Ask about that point alone, not about the plan.
 
 If a docs checkpoint commit was made, the gate also records:
 
 > Docs checkpoint at SHA `<sha>` (commit message: `<message>`).
 
-If the sentence cannot be stated with the plan path, the user quote, and the optional checkpoint SHA, the PLAN sub-step has not exited.
+If the sentence cannot be stated with the plan path, the playback check, and the optional checkpoint SHA, the PLAN sub-step has not exited.

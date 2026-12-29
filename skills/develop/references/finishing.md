@@ -1,12 +1,14 @@
 # Finish Discipline: Commit and Branch Decision
 
-The non-negotiable: **the branch decision is the user's, not the agent's.** Surface the options, capture the choice; never auto-merge, auto-push, or auto-delete.
+The non-negotiable: **the branch decision is the user's, not the agent's.** Surface the options, capture the choice; never auto-merge, auto-push, or auto-delete on the agent's own judgment.
+
+**A standing instruction is a choice already made.** When the user's instructions for this repo (CLAUDE.md, CLAUDE.local.md, memory) say what happens to finished work ("open a PR to `dev` and merge it once checks pass"), follow them, name the file they came from, and skip the menu. They cover only what they say: another person's PR, a production branch or a skipped check still needs an answer.
 
 ---
 
 ## The session report: rulings surface here
 
-Before the branch menu, report what was done, then every ruling. Build the report from the session's log, not memory: the plan file's `## Progress` on PLAN, the run file on other routes (see `references/run-log.md`). List every `Ruling:` (what was decided, why, cost if wrong), every `Minor (deferred)` finding, and every `Follow-up:` (a check accepted in Retrospective, built as the next run's first task). If Peer-review ran as a labeled self-review, say so and recommend an independent review before merging. When the list is empty, state "No rulings this session" explicitly.
+Before the branch decision, report what was done, then every ruling, then every sentence Retrospective added to a shared file, quoted with its path. Build the report from the session's log, not memory: the plan file's `## Progress` on PLAN, the run file on other routes (see `references/run-log.md`). List every `Ruling:` (what was decided, why, cost if wrong), every `Minor (deferred)` finding, and every `Follow-up:` (a check logged in Retrospective, built as the next run's first task). If Peer-review ran as a labeled self-review, say so and recommend an independent review before merging. When the list is empty, state "No rulings this session" explicitly.
 
 ---
 
@@ -35,7 +37,7 @@ Before opening:
 - If the repo has `.github/pull_request_template.md`, fill that template and place the three sections inside it.
 - Write the body to a file and pass it with `--body-file`, so quotes and backticks survive the shell.
 
-Do not open the PR before the user has chosen this option: pushing makes the work visible to others.
+Do not open the PR before the user, or their standing instruction, has chosen this option: pushing makes the work visible to others.
 
 ### 3. Keep branch
 
@@ -59,7 +61,7 @@ Gate and steps:
 
 Several sessions often share one working tree, and the index (the staging area) is shared with them. Develop commits so that another session's work can never ride along or be rewritten:
 
-- **Commit by path:** `git add <paths> && git commit -m "<type>: <description>" -- <paths>`, where `<paths>` are every file this run changed or created: the implementation, the tests, Retrospective's accepted deposits, and the plan file with its `## Progress`. Naming the paths commits exactly those files, whatever else another session has staged (the `git add` is needed only so new files are known to git); a bare `git add` + `git commit` commits everything in the shared index.
+- **Commit by path:** `git add <paths> && git commit -m "<type>: <description>" -- <paths>`, where `<paths>` are every file this run changed or created: the implementation, the tests, Retrospective's deposits, and the plan file with its `## Progress`. Naming the paths commits exactly those files, whatever else another session has staged (the `git add` is needed only so new files are known to git); a bare `git add` + `git commit` commits everything in the shared index.
 - **Never `--amend` inside develop.** Between your last commit and now, another session may have committed; amending would rewrite its commit. A correction is a new commit.
 - **Confirm what landed:** `git show --name-only HEAD` lists only your files. If anything else is there, stop and tell the user before doing more.
 - **Never `git stash`** for the same reason: `refs/stash` is shared by every session and worktree (see the revert ritual in `references/diagnosis.md`).
@@ -92,7 +94,7 @@ Follow the repo's instruction files and the user's instructions for attribution 
 
 Refuse these unless the user explicitly requested the operation:
 
-- **No push** until the user chose Open PR or explicitly asked for a push.
+- **No push** until the user, or their standing instruction, chose Open PR or asked for a push.
 - **No `--no-verify`.** A failing hook means fix the issue. Only if the user says "skip the hook", and then surface the cost ("the format check will not run on this commit; CI may catch it later").
 - **Never amend** inside develop (see above). Outside develop, never amend a pushed commit; add a new commit on top.
 - **No amend after a failed pre-commit hook:** the commit did not happen, so `--amend` would modify the previous commit. Fix the issue and make a new path-scoped commit.
