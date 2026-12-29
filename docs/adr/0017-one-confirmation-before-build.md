@@ -4,10 +4,10 @@
 
 ## Decision
 
-- **One confirmation.** The playback is the only planned stop before Finish. It carries `Not doing:` lines and names the data it touches, because nothing after it is approved separately. The plan file is still written, and a plan that departs from the playback goes back to the user on that point alone.
-- **Questions cover data, user flow, wording and looks.** Order, task splitting and implementation are stated as `My call:`. Looks are chosen from rendered mockups.
-- **Retrospective writes without asking, to the right home.** Traps in the code go to the repo; one person's way of working goes to that person's own files; unsure goes to the personal side. Finish quotes every sentence added to a shared file.
-- **A standing instruction is a branch choice.** When the user's instruction files say what happens to finished work, Finish follows them and skips the menu.
+- **One confirmation.** The playback is the only planned stop before Finish (PROTOTYPE keeps its user review, and a run that skipped Clarify confirms its plan file instead). It carries `Not doing:` lines and names the data it touches, because nothing after it is approved separately. The plan file is still written, and a plan that departs from the playback goes back to the user on that point alone.
+- **Questions cover scope, data, user flow, wording, looks and security.** Order, task splitting, test seams and implementation are stated as `My call:`. Looks are chosen from rendered mockups.
+- **Retrospective writes without asking, to the right home.** Traps in the code go to the repo; one person's way of working goes to that person's own files; unsure goes to the personal side. Finish quotes every sentence written. A permission is never deposited.
+- **A standing instruction is a branch choice.** When the user's instruction file says what happens to finished work, Finish follows it and skips the menu. Memory does not count, because the agent writes it: together with unprompted deposits it would let the agent grant itself a merge. Another person's PR, a production branch, a one-way door and a failing check are never covered.
 - **A `verify` skill, if one exists, runs in Verify.** The orchestrator stays project-neutral; launch commands, accounts and devices live with the project or the user.
 
 The four stop classes (irreversible, security, outside the working tree, a broken plan), both circuit breakers and the independent review are unchanged.

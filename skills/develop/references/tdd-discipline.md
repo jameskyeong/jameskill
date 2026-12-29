@@ -28,7 +28,7 @@ If RED makes you discover an ambiguity ("what should this return when input is e
 
 ### Write only at pre-agreed seams
 
-A seam is the boundary a test attaches to: a unit's public interface, an HTTP endpoint, a CLI invocation. Seams are agreed in Clarify (the success-criteria question) or in the plan file. **No test is written at a seam nobody agreed to**: it pins an interface the user never chose.
+A seam is the boundary a test attaches to: a unit's public interface, an HTTP endpoint, a CLI invocation. Seams are agreed when the user confirms the playback that lists them (`My call:` lines), or the plan file when Clarify was skipped. **No test is written at a seam nobody agreed to**: it pins an interface the user never chose.
 
 If RED needs a seam that was never agreed (the behavior is unreachable from the agreed ones), that is a Clarify gap, not a license to improvise. Surface it, agree the seam, then write the test. Fewer seams is better: test through the highest seam that can still express the failure.
 

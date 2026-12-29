@@ -36,7 +36,9 @@ LOGIC harness rules:
 - **Surface the state.** After every action, print the full relevant state so each transition is visible.
 - **No persistence by default.** State lives in memory. If the question explicitly involves a database, use a scratch store with an unmistakable throwaway name.
 
-### UI: "what should this look like?" / "which approach fits?"
+### UI: "how should this work?" / "which approach fits?"
+
+A question about looks alone (layout, position, size) is settled in Clarify on rendered mockups (`references/grilling.md`). Come here when the variation has to be used to be judged.
 
 Build **two or three meaningfully different variations**, presented side by side (rules below).
 

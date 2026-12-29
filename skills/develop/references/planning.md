@@ -1,6 +1,6 @@
 # PLAN Routing Discipline: Plan Files as Contracts
 
-The non-negotiable: **a plan file is a contract, not a wish list.** It encodes the playback the user confirmed, and it is the artifact Build executes against. The plan file itself is not approved separately: the user reads it if they want to, and Build does not wait.
+The non-negotiable: **a plan file is a contract, not a wish list.** It encodes the playback the user confirmed, and it is the artifact Build executes against. The plan file itself is not approved separately: the user reads it if they want to, and Build does not wait. One exception: when Clarify was skipped there was no playback, so the user confirms the plan file once.
 
 **Plan as contract.** When execution diverges from the plan, stop and update the plan; do not silently drift. The update is short ("Task 4 reworked: the cleaner shape turned out to be X instead of Y. Ruling, <timestamp>."). If the executed diff diverges from the plan and the plan was not updated to match, Finish surfaces the divergence as a decision point, typically Keep branch rather than Local merge. Abandoning the work entirely is never offered; it goes through the request-only discard gate in `references/finishing.md`.
 
@@ -22,7 +22,7 @@ Create `docs/plans/<github-id>/` if it does not exist yet, then write the plan w
 One sentence.
 
 ## Approach
-The approach the user chose and why; one line per rejected approach and why it lost;
+The chosen approach, who chose it (the user, or `My call:`) and why; one line per rejected approach and why it lost;
 the approved Clarify playback's `You decided:` and `My call:` lines.
 
 ## Global constraints
@@ -117,9 +117,9 @@ A session boundary between batches then lands on a green build, and a mid-migrat
 
 ---
 
-## Inline self-review: the last step before presenting
+## Inline self-review: the last step before Build
 
-After writing the plan and before presenting it, review it yourself. Four sweeps:
+After writing the plan and before building from it, review it yourself. Four sweeps:
 
 1. **Step scan, both directions**: search for "TBD", "TODO", "appropriate", "as needed", "etc." (lines that decide nothing), and for code bodies a signature and test already determine (lines that transcribe). Each hit is resolved, cut to a signature, or taken back to Clarify.
 2. **Interface consistency**: every signature a task *consumes* is *produced*, with the same name and types, by a task it depends on.

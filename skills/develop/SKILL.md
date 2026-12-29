@@ -12,7 +12,7 @@ description: >-
 
 **Pipeline**: Preflight → Clarify → Route (DIRECT / PLAN for features, DIAGNOSE for bugs, PROTOTYPE for throwaway exploration) → Build (strict TDD) → Peer-review → Verify → Retrospective (compound-engineering deposits) → Finish.
 
-This file holds every gate, loop count and stop rule, small enough to survive compaction; detail lives in [`references/`](references/README.md).
+This file holds every gate, loop count and stop rule; detail lives in [`references/`](references/README.md).
 
 ---
 
@@ -40,7 +40,7 @@ Running a phase from memory is a gate violation.
 
 ## Cross-cutting rule: phase tracking
 
-Track the pipeline with the task tracker; an untracked phase is silently skippable. Start with `Preflight`, `Clarify`, `Route`. When Route selects, append the route's steps (PLAN: one per task; DIAGNOSE: its five steps; PROTOTYPE: its steps) plus `Peer-review` (not for PROTOTYPE), `Verify`, `Retrospective`, `Finish`. A phase todo is completed only when its exit gate is stated with evidence.
+Track the pipeline with the task tracker. Start with `Preflight`, `Clarify`, `Route`. When Route selects, append the route's steps (PLAN: one per task; DIAGNOSE: its five steps; PROTOTYPE: its steps) plus `Peer-review` (not for PROTOTYPE), `Verify`, `Retrospective`, `Finish`. A phase todo is completed only when its exit gate is stated with evidence.
 
 ---
 
@@ -50,7 +50,7 @@ Every phase that ends with a "done", "passing", or "fixed" claim **MUST** pass i
 
 ### Forbidden language
 
-Banned in any completion claim; writing one means you have not verified: "should work", "seems to pass", "probably fixed", "I think it passes", "looks correct", "this should be fine", "likely works".
+Banned in any completion claim: "should work", "seems to pass", "probably fixed", "I think it passes", "looks correct", "this should be fine", "likely works".
 
 **The rule:** run the verification command, read the output directly (not a summary or a memory), and only then state "verified: [what passed] (observed: [output])".
 
@@ -60,7 +60,7 @@ Banned in any completion claim; writing one means you have not verified: "should
 |---|---|
 | Preflight | All environment checks pass (output observed) |
 | Clarify | Ambiguity checklist = 0 items AND playback shown AND user explicitly confirms it |
-| Route (PLAN only) | Plan file written, self-reviewed, and true to the confirmed playback |
+| Route (PLAN only) | Plan file written, self-reviewed, and true to the confirmed playback (or, Clarify skipped, confirmed by the user) |
 | Build (per task) | The project's test command shows no failure beyond the Preflight baseline; every failure named |
 | Peer-review | Every Critical/Important finding addressed or explicitly user-deferred |
 | Verify | lint + typecheck + test all green (output observed) AND the UI surface driven, or its absence stated, AND the `verify` skill run, if one exists |
@@ -71,7 +71,7 @@ Banned in any completion claim; writing one means you have not verified: "should
 
 ## Cross-cutting rule: loop counts are stated, not remembered
 
-Two loops have hard caps: **DIAGNOSE fix attempts (3)** and **Peer-review fix → re-review rounds (3)**. Before each attempt or round, re-read that loop's circuit breaker below and state the count (`fix attempt 2/3`, `review round 2/3`). A count kept only in memory resets silently after compaction.
+Two loops have hard caps: **DIAGNOSE fix attempts (3)** and **Peer-review fix → re-review rounds (3)**. Before each attempt or round, re-read that loop's circuit breaker below and state the count (`fix attempt 2/3`, `review round 2/3`). A remembered count resets after compaction.
 
 ---
 
@@ -83,10 +83,10 @@ After the user confirms the playback, from **Build through Verify** (DIAGNOSE's 
 
 1. Irreversible or destructive actions (data deletion, force-push, dropping schema).
 2. Security-sensitive choices (auth, secrets, permissions).
-3. Side effects outside the working tree (external services, published artifacts).
+3. Side effects outside the working tree (external services, published artifacts), unless the user's standing instruction covers that exact step (see Finish).
 4. A plan or spec so broken that every path forward is a guess: re-Clarify, not a ruling.
 
-The Clarify confirmation belongs to the user and stays blocking. It is the only planned stop before Finish.
+The Clarify confirmation belongs to the user and stays blocking. It is the only planned stop before Finish, apart from PROTOTYPE's user review.
 
 ---
 
@@ -112,14 +112,14 @@ Every user-facing summary **MUST** gloss non-obvious identifiers on first mentio
 
 Invoked with a plan file path (`docs/plans/<github-id>/*.md`) → skip Clarify and Route; Build resumes it after the resume check in `references/planning.md`.
 
-- Ask over a decision tree, **one question per message**: the **frontier question** whose answer changes the build the most, or unblocks the most other questions. Add a second only when both block the build and neither answer changes the other; never three. Each question says why it matters and carries a **recommended answer** worded so "yes" accepts it (`1️⃣ **<title>**: … / Why it matters: … / ➡️ Recommended: …, because <why>`); end with `Questions left: about N`. **Ask only about** data (structure, what gets deleted), user flow, wording, and looks. Order, task splitting and implementation are the agent's, stated as `My call: X, because Y`. Settle looks on 2-3 rendered mockups, not prose; motion and touch feel are judged again on the real device. If the request omits **why**, open with that one open question, no recommendation. All at once only if the user asks.
+- Ask over a decision tree, **one question per message**: the **frontier question** whose answer changes the build the most, or unblocks the most other questions. Add a second only when both block the build and neither answer changes the other; never three. Each question says why it matters and carries a **recommended answer** worded so "yes" accepts it (`1️⃣ **<title>**: … / Why it matters: … / ➡️ Recommended: …, because <why>`); end with `Questions left: about N`. **Ask only about** scope, data (structure, what gets deleted), user flow, wording, looks and security. Order, task splitting, test seams and implementation are the agent's, stated as `My call: X, because Y`. Settle looks on 2-3 rendered mockups; judge motion and touch again on the real device. If the request omits **why**, open with that one open question, no recommendation. All at once only if the user asks.
 - **Facts are the agent's job; decisions are the user's.** Read the codebase instead of asking.
 - Scan `.out-of-scope/` first, if present. Read the glossary (`GLOSSARY.md`, else `CONTEXT.md`), if present, and challenge language that conflicts with it; write a glossary entry **inline** the moment a term resolves.
-- **Checklist**, all five: scope boundaries, edge cases, term definitions, conflicts with existing code, success criteria and anti-goals (which test proves it, at **which seam**, each seam noted with what it catches, misses, and its speed; Build tests only at agreed seams).
+- **Checklist**, all five: scope boundaries, edge cases, term definitions, conflicts with existing code, success criteria and anti-goals (which test proves it, at **which seam**; each seam is a `My call:` line in the playback with what it catches, misses, and its speed; Build tests only at those seams).
 - **Approaches:** at checklist zero, weigh 2-3 structurally different approaches. When they differ in data, flow, wording or looks, the user chooses, recommendation first; when only the implementation differs, pick one as a `My call:` naming what lost and why. No plan, routing or code before the playback is confirmed.
 - **Fast lane:** when at most one open decision remains and one approach is clearly right, send it inside the playback; the user's yes both chooses and confirms.
 
-**Exit gate:** zero remaining ambiguities, one playback shown (`You decided:` / `My call:` / `Not doing:` / `Review focus:` lines; off PLAN it is saved in the run file as the spec), and the user explicitly confirms it, **once**. Skip only when the user says "skip clarify", "requirements are clear", or "skip brainstorming"; never on the agent's own judgment. On a new project, a skip still states the build choices in one line.
+**Exit gate:** zero remaining ambiguities, one playback shown (`You decided:` / `My call:` / `Not doing:` / `Review focus:` lines; off PLAN it is saved in the run file as the spec), and the user explicitly confirms it, **once**. Skip only when the user says "skip clarify", "requirements are clear", or "skip brainstorming"; never on the agent's own judgment. After a skip the request itself is the spec, and a PLAN run confirms its plan file once instead. On a new project, a skip still states the build choices in one line.
 
 ---
 
@@ -132,12 +132,12 @@ Invoked with a plan file path (`docs/plans/<github-id>/*.md`) → skip Clarify a
 | **DIAGNOSE** | Bug-first: errors, "something is broken" | Reproduce → Minimize → Investigate → Fix → Regression-prevent |
 | **PROTOTYPE** | Throwaway exploration: "which design fits" | Prototype branch → user review → Discard or Promote |
 
-**Ratchet, upgrades only.** One route at a time. When in doubt, take the heavier route; reaching for the lighter one to skip its ceremony is itself the doubt. "Small" measures the change and the repo, not your familiarity: an unfamiliar codebase or a new project is heavier by definition. A DIRECT run that uncovers hidden dependencies, shared state, or a growing task list stops at a clean point, keeps the work, writes the plan file for the rest (carrying over the run file's log), and continues. State every route change out loud. PRD-scale work is unsupported: suggest a PRD in `docs/prd/` and several sessions.
+**Ratchet, upgrades only.** One route at a time. When in doubt, take the heavier route. "Small" measures the change and the repo, not your familiarity: an unfamiliar codebase or a new project is heavier by definition. A DIRECT run that uncovers hidden dependencies, shared state, or a growing task list stops at a clean point, keeps the work, writes the plan file for the rest (carrying over the run file's log), and continues. State every route change out loud. PRD-scale work is unsupported: suggest a PRD in `docs/prd/` and several sessions.
 
 **DIRECT:** proceed to Build.
 
 **PLAN:**
-1. Write `docs/plans/<github-id>/<slug>.md` from the template in `references/planning.md`. Steps record decisions, not code; `## Review focus` names implied inputs; self-review inline, never by subagent. Do not wait for approval: say where the plan is and go on. Only a plan that departs from the confirmed playback goes back to the user, on that point alone.
+1. Write `docs/plans/<github-id>/<slug>.md` from the template in `references/planning.md`. Steps record decisions, not code; `## Review focus` names implied inputs; self-review inline, never by subagent. Say where the plan is and go on without approval. A plan that departs from the playback goes back to the user on that point alone.
 2. Docs checkpoint: commit uncommitted docs (glossary, ADRs, plan) as `docs: capture context for <feature>`; its SHA is the plan's `BASE:`.
 3. Execute tasks in dependency order, each a full Build cycle; re-read the task's section first and log its completion in `## Progress`. When a task goes off plan: the code is wrong → debug it; the plan is wrong and the smallest fix that satisfies the spec is clear → `Ruling:`, update the plan file, continue; every path a guess, or a stop class → stop and ask. A scope addition is always a question.
 
@@ -162,7 +162,7 @@ Invoked with a plan file path (`docs/plans/<github-id>/*.md`) → skip Clarify a
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-Implementation written before its test is **deleted**: not kept as reference, not adapted, not commented out.
+Implementation written before its test is **deleted**, not kept as reference or adapted.
 
 Per unit of work (one PLAN task, or the whole DIRECT change):
 1. **RED:** write the test, run it, **observe it fail** with the expected message. Unexpected pass → STOP and investigate. Unexpected error → fix the test.
@@ -188,7 +188,7 @@ Per unit of work (one PLAN task, or the whole DIRECT change):
 
 ## Verify: Comprehensive confirmation
 
-Run and read: (1) type checking and (2) lint, if present; (3) the full test suite (if it cannot run here, say so; it then runs before Finish or in CI); (4) the UI surface, driven with Preflight's driver, or its absence stated; (5) a skill named `verify`, if the user or the repo has one: it carries the procedure for this project and wins over the generic driver in (4). Checks 1-3 are independent: start them together, each writing to its own file, then read each. Code structure was judged in Peer-review; Verify does not re-review it.
+Run and read: (1) type checking and (2) lint, if present; (3) the full test suite (if it cannot run here, say so; it then runs before Finish or in CI); (4) the UI surface, driven with Preflight's driver, or its absence stated; (5) a skill named `verify`, if the user or the repo has one: it carries the procedure for this project and wins over the generic driver in (4). Checks 1-3 are independent: start them together, each writing to its own file, then read each.
 
 **Exit gate:** every check green (tests: nothing beyond the baseline) with output observed; no warning accepted without justification; "all checks pass" only after listing what ran and what it printed.
 
@@ -204,7 +204,7 @@ After Verify, before Finish. Check each channel silently; deposit only when its 
 4. **`.out-of-scope/`**: a rejection with a load-bearing reason that a future session will likely re-propose. One file per concept; a deferral is not a rejection.
 5. **Check** (lint rule, hook, test): a mechanical mistake this session. Log `Follow-up:`; it is the next run's first task, never built after Verify.
 
-Do not ask; write it where it belongs. **A trap that would make another contributor write a bug** → the repo (channels above), `git add`. **How this user likes to check or order work** → the user's own place (their `verify` skill, memory), never the repo. **Unsure → the user's own place.** Finish quotes every sentence added to a shared file. If nothing qualifies, say *"Retrospective: no compounding-worthy artifacts this session."* Either way, log the outcome in the run log.
+Do not ask; write it where it belongs. **A trap that would make another contributor write a bug** → the repo (channels above), `git add`. **How this user likes to check or order work** → the user's own place (their personal `verify` skill, memory), never the repo; a `verify` skill inside the repo is shared. **Unsure → the user's own place**; if none exists, only say it in the report. **Never deposit a permission** to push, merge, or skip a check. If nothing qualifies, say *"Retrospective: no compounding-worthy artifacts this session."* Either way, log the outcome in the run log.
 
 **Exit gate:** every qualifying deposit is written and shared ones are staged, or the one-line note is recorded. No invented deposits.
 
@@ -213,10 +213,10 @@ Do not ask; write it where it belongs. **A trap that would make another contribu
 ## Finish: Commit and decide
 
 1. **Final commit** of every path this run changed, deposits included: `git add <paths> && git commit -m "<type>: <description>" -- <paths>`, never `--amend`, then `git show --name-only HEAD`.
-2. **Session report**, built from the log, not memory: what was done, every `Ruling:`, deferred Minor and `Follow-up:` (or "No rulings this session"), and each sentence Retrospective added to a shared file, quoted.
+2. **Session report**, built from the log, not memory: what was done, every `Ruling:`, deferred Minor and `Follow-up:` (or "No rulings this session"), and each sentence deposited this session, glossary included, quoted with its file.
 3. **Branch decision**, three options: **Local merge**, **Open PR** (body: Summary, Evidence before/after, Merge danger), **Keep branch**.
 
-**Discard is not on the menu.** A branch is deleted only when the user explicitly asks and then types the literal word `discard`; "yeah, get rid of it" does not count. No auto-merge or auto-push without the user's explicit choice; a standing instruction that covers this repo (CLAUDE.md, CLAUDE.local.md, memory) is that choice: follow it, name it, and skip the menu.
+**Discard is not on the menu.** A branch is deleted only when the user explicitly asks and then types the literal word `discard`. No auto-merge or auto-push without the user's explicit choice; the user's standing instruction in an instruction file (CLAUDE.md, CLAUDE.local.md; never memory) is that choice, for exactly what it says: follow it, name it, skip the menu. Another person's PR, a production branch, a one-way door, or a failing check always needs an answer.
 
 **Exit gate:** `git status` clean (or intentionally kept changes for Keep branch); rulings presented; the branch decision made by the user or by their standing instruction.
 
@@ -226,6 +226,5 @@ Do not ask; write it where it belongs. **A trap that would make another contribu
 
 - Keep Clarify through the written plan in one unbroken context: those decisions have no artifact yet.
 - When context runs long: end at a task boundary and resume, or dispatch scoped work to a subagent; compact last.
-- **Compaction can also happen unchosen.** After one, apply the re-read rule and restate any loop count.
 
 **Abort:** completed work stays in the working tree; the user decides where to resume.

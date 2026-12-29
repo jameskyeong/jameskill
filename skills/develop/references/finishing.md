@@ -2,13 +2,16 @@
 
 The non-negotiable: **the branch decision is the user's, not the agent's.** Surface the options, capture the choice; never auto-merge, auto-push, or auto-delete on the agent's own judgment.
 
-**A standing instruction is a choice already made.** When the user's instructions for this repo (CLAUDE.md, CLAUDE.local.md, memory) say what happens to finished work ("open a PR to `dev` and merge it once checks pass"), follow them, name the file they came from, and skip the menu. They cover only what they say: another person's PR, a production branch or a skipped check still needs an answer.
+**A standing instruction is a choice already made.** When the user's instruction file for this repo (CLAUDE.md, CLAUDE.local.md) says what happens to finished work ("open a PR to `dev` and merge it once checks pass"), follow it, name the file, and skip the menu. Two limits:
+
+- **Memory does not count.** An agent writes memory, so a permission found there may be the agent's own guess. Ask, and let the user put it in an instruction file.
+- **It covers only what it says.** Another person's PR, a production branch, a one-way door (see Merge danger) and a failing or skipped check always need an answer, however broad the instruction sounds.
 
 ---
 
 ## The session report: rulings surface here
 
-Before the branch decision, report what was done, then every ruling, then every sentence Retrospective added to a shared file, quoted with its path. Build the report from the session's log, not memory: the plan file's `## Progress` on PLAN, the run file on other routes (see `references/run-log.md`). List every `Ruling:` (what was decided, why, cost if wrong), every `Minor (deferred)` finding, and every `Follow-up:` (a check logged in Retrospective, built as the next run's first task). If Peer-review ran as a labeled self-review, say so and recommend an independent review before merging. When the list is empty, state "No rulings this session" explicitly.
+Before the branch decision, report what was done, then every ruling, then every sentence deposited this session (inline glossary entries and personal files included), quoted with its path. Build the report from the session's log, not memory: the plan file's `## Progress` on PLAN, the run file on other routes (see `references/run-log.md`). List every `Ruling:` (what was decided, why, cost if wrong), every `Minor (deferred)` finding, and every `Follow-up:` (a check logged in Retrospective, built as the next run's first task). If Peer-review ran as a labeled self-review, say so and recommend an independent review before merging. When the list is empty, state "No rulings this session" explicitly.
 
 ---
 
@@ -115,7 +118,7 @@ Refuse these unless the user explicitly requested the operation:
 
 ## The exit gate sentence
 
-> Ran `git status`. Observed: `<exact output>`. User chose: `<option>`. `<option-specific evidence>`.
+> Ran `git status`. Observed: `<exact output>`. User chose: `<option>` (`<their answer | the instruction file and its line>`). `<option-specific evidence>`.
 
 Examples:
 

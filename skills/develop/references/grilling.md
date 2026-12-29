@@ -34,7 +34,7 @@ When the request does not say **why** the user wants the change, the first messa
 
 ### Ask only what changes the build
 
-A frontier node becomes a numbered question only if a different answer would change what gets built, neither the request nor the project answers it, **and it is about data (structure, what gets deleted), user flow, wording, or looks**. Those are where users overturn a recommendation; on order, task splitting and implementation they almost always accept it, so the question only costs them a stop. A stop class (`SKILL.md`, rulings) is still always asked. Otherwise make the call and state it, as `My call: <X>, because <Y>`, so the user sees it and can overturn it. Process choices (where a file goes, whether to write something up, how to show a result) are always the agent's calls: state them, do not ask them.
+A frontier node becomes a numbered question only if a different answer would change what gets built, neither the request nor the project answers it, **and it is about scope, data (structure, what gets deleted), user flow, wording, looks, or security**. Those are where users overturn a recommendation; on order, task splitting and implementation they almost always accept it, so the question only costs them a stop. A stop class (`SKILL.md`, rulings) is still always asked. Otherwise make the call and state it, as `My call: <X>, because <Y>`, so the user sees it and can overturn it. Process choices (where a file goes, whether to write something up, how to show a result) are always the agent's calls: state them, do not ask them.
 
 A stated call is not "answering your own question": it puts the decision in front of the user. Every call lands in the Clarify playback (see *The exit gate sentence*) before anything is built.
 
@@ -46,8 +46,8 @@ Never put a *fact* question to the user: anything answerable by reading the code
 
 Every question carries a recommended answer and a one-sentence why (except the intent question). The user agrees, or names the constraint you missed.
 
-Bad: "Should errors return null or throw exceptions?"
-Good: "I recommend throwing: the rest of the codebase uses thrown errors for invalid input, and silent nulls would diverge from that convention. OK?"
+Bad: "What should happen to a member's records when the member is deleted?"
+Good: "I recommend keeping the records and removing only the name: the monthly report counts them, and deleting them would change past numbers. OK?"
 
 ### Read the codebase before asking
 
@@ -67,7 +67,7 @@ The glossary is the authority on domain terms. When the user uses a domain word 
 
 When a term is introduced, redefined, or resolved (during Clarify or any later phase), write its glossary entry **inline at that moment** (format in `references/retrospective.md` channel 3) and say so in one line, rather than holding it for Retrospective. Retrospective's channel 3 remains the final sweep for terms that slipped through.
 
-**No glossary yet:** use prior message context and the user's prompt as the working vocabulary. Notice term usage likely to vary (`user`, `tenant`, `account`, `org`, `team`, `customer`) and ask once. Propose entries for resolved terms as usual; do not block this Clarify on starting a glossary.
+**No glossary yet:** use prior message context and the user's prompt as the working vocabulary. Notice term usage likely to vary (`user`, `tenant`, `account`, `org`, `team`, `customer`) and ask once. Write entries for resolved terms as usual; do not block this Clarify on starting a glossary.
 
 ---
 
@@ -102,7 +102,7 @@ Read the surrounding code to find overlap and breakage. Ask the user only when t
 
 Ask: "what specific test would prove this works, and what would the failing version of that test look like?" If the user cannot describe the success test, the requirement is still vague and the exit gate is not met. The first RED test in Build should be one of the success tests Clarify named; if it cannot be written from Clarify's output, Clarify did not exit cleanly.
 
-Agree **at which seam** (the boundary the test attaches to: a unit's public interface, an HTTP endpoint, a CLI invocation) each test lives. Per `references/tdd-discipline.md`'s pre-agreed-seams rule, Build writes tests only at agreed seams, so an unnamed seam is a Clarify gap that will stall RED. Give each proposed seam a one-line note on **what it catches, what it misses, and how fast it runs**:
+Agree **at which seam** (the boundary the test attaches to: a unit's public interface, an HTTP endpoint, a CLI invocation) each test lives. Per `references/tdd-discipline.md`'s pre-agreed-seams rule, Build writes tests only at agreed seams, so an unnamed seam is a Clarify gap that will stall RED. Seams are the agent's to choose: list each as a `My call:` line in the playback, so the user's one confirmation agrees them. Give each a one-line note on **what it catches, what it misses, and how fast it runs**:
 
 > Unit interface: catches calculation errors, misses request wiring; fast.
 > HTTP endpoint: catches request and response shape too, misses rendering; medium.
@@ -150,7 +150,7 @@ When the *flow* itself is the open question and has to be tried to be judged, of
 
 ### User says "skip clarify" early
 
-- Prompt already specific (concrete inputs, outputs, success test): honor the skip. On a new project, still state the build choices (platform, language, key libraries) in one line before building.
+- Prompt already specific (concrete inputs, outputs, success test): honor the skip. The request itself becomes the spec; on PLAN, the plan file is then confirmed once, since no playback was. On a new project, still state the build choices (platform, language, key libraries) in one line before building.
 - Prompt vague: surface the risk in one sentence: "Skipping Clarify on a vague request usually produces work that has to be redone. The biggest unresolved item I see is X. Skip anyway, or address X first?"
 - Never refuse the skip (the user owns the call), and never pretend it is fine when it is not. Surface, then defer.
 

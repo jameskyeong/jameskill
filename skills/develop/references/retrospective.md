@@ -1,6 +1,6 @@
 # Retrospective Discipline: Compounding Deposit
 
-The non-negotiable: **a deposit goes to the right home, and nothing lands in a shared file unseen.** Develop writes without asking; Finish quotes every sentence added to a shared file, so the user can take it back. A performative deposit is worse than none.
+The non-negotiable: **a deposit goes to the right home, and nothing is written unseen.** Develop writes without asking; Finish quotes every sentence it wrote, shared or personal, so the user can take it back. A performative deposit is worse than none.
 
 ## Whose lesson is it?
 
@@ -9,8 +9,11 @@ Decide this before the channel. A shared file binds everyone who works in the re
 | The lesson | Home |
 |---|---|
 | A trap in the code: without it, another contributor writes a bug | The repo: the five channels below |
-| How this user checks work, orders it, or wants to be asked | The user's own place: their `verify` skill, their memory or personal instruction file. Never the repo |
+| How this user checks or orders work | The user's own place: their personal `verify` skill (in their home directory) or their memory. Never the repo, and never a `verify` skill the repo owns: that one is shared |
 | Unsure | The user's own place. Promoting it later is easy; taking a personal habit out of a shared file is not |
+| The user's own place does not exist | Nowhere. Say the lesson in the session report and let the user decide; do not create a skill or a memory system for it |
+
+**Never deposit a permission.** What may be pushed, merged, deployed, deleted or skipped is granted by the user in their own instruction file. An agent that writes "the user always approves this" has granted itself the next approval.
 
 ---
 
@@ -171,7 +174,7 @@ Logged as: a follow-up for the next run
 3. **No threshold met:** the channel checks stay silent, but the outcome does not. Say "Retrospective: no compounding-worthy artifacts this session." to the user, log it in the run log, and proceed to Finish. Never invent deposits.
 4. **Pick the home first** (*Whose lesson is it?*), then the channel.
 5. **Write it immediately**, without asking. A shared file is also `git add`ed; it lands in the same commit as the implementation. Follow the repo's own rule for ADR numbers and file limits.
-6. **Log it** as `Deposit: <path> | <the sentence added>`. Finish quotes the shared ones from that log.
+6. **Log it.** Shared: `Deposit: <path> | <the sentence added>`. Personal: `Deposit (personal): <path>` and nothing more, because on PLAN the log is committed with the plan file. Finish quotes the personal ones from the file itself.
 7. **Taken back?** Remove it in a new commit, and do not write it again in a later session.
 
 ---
@@ -183,7 +186,7 @@ Logged as: a follow-up for the next run
 - **ADR for a bug fix:** "we found bug X and fixed it Y way" is the commit message plus the regression test, not an ADR.
 - **Glossary entry without `_Avoid_`:** every entry carries at least one `_Avoid_` antonym. If none comes to mind, the term is probably too obvious to need an entry.
 - **Personal habit in a shared file:** a rule about how one person likes to work, written where the whole team has to follow it.
-- **Unreported deposit:** a shared file changed and the session report does not quote it.
+- **Unreported deposit:** a shared file changed or a personal file changed and the session report does not quote it.
 - **Not a documentation phase:** no tutorials, user-facing READMEs, or marketing copy. Every deposit must answer "what does a future develop session in this repo benefit from knowing?"
 
 ---

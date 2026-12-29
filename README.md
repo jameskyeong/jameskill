@@ -92,7 +92,7 @@ flowchart LR
 | **Rejection records** | Auto — Retrospective writes a `.out-of-scope/<concept>.md` when the user rejects a proposal with a load-bearing reason | Clarify reads them at session start — rejected ideas stop getting re-proposed. |
 | **Automated checks** | Auto — Retrospective logs a lint rule, hook, or test when a mistake this session was mechanical; it becomes the next run's first task | Mechanical mistakes stop needing a reviewer. |
 
-The Retrospective phase runs between Verify and Finish, checks each channel against a threshold, and writes what qualifies without stopping you. Lessons about the code go to the repo; how you personally like to work stays in your own files. Finish quotes every sentence added to a shared file, so nothing lands unseen. See [ADR 0007](docs/adr/0007-retrospective-phase.md) and [ADR 0017](docs/adr/0017-one-confirmation-before-build.md).
+The Retrospective phase runs between Verify and Finish, checks each channel against a threshold, and writes what qualifies without stopping you. Lessons about the code go to the repo; how you personally like to work stays in your own files. Finish quotes every sentence it wrote, so nothing lands unseen. See [ADR 0007](docs/adr/0007-retrospective-phase.md) and [ADR 0017](docs/adr/0017-one-confirmation-before-build.md).
 
 </details>
 

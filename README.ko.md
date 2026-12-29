@@ -92,7 +92,7 @@ flowchart LR
 | **거절 기록** | 자동: 사용자가 이유를 들어 제안을 거절하면 Retrospective가 `.out-of-scope/<concept>.md`를 작성 | 다음 세션의 Clarify가 먼저 읽기 때문에, 거절한 아이디어를 다시 제안하지 않습니다. |
 | **자동 검사** | 자동: 도구로 잡을 수 있는 실수가 나오면 Retrospective가 린트 규칙, 훅(정해진 시점에 자동 실행되는 스크립트), 테스트를 할 일로 기록. 다음 실행의 첫 작업이 됨 | 같은 실수를 리뷰에서 사람이 다시 잡을 필요가 없습니다. |
 
-Retrospective는 Verify와 Finish 사이에서 돌아갑니다. 채널마다 정해진 기준을 넘는 것만 묻지 않고 파일로 남깁니다. 코드에 관한 교훈은 저장소에, 개인이 일하는 방식은 개인 파일에 적습니다. 여럿이 쓰는 파일에 넣은 문장은 마지막 보고에 그대로 보여 줍니다. 기준을 넘는 것이 없으면 그냥 넘어갑니다. [ADR 0007](docs/adr/0007-retrospective-phase.md), [ADR 0017](docs/adr/0017-one-confirmation-before-build.md) 참고.
+Retrospective는 Verify와 Finish 사이에서 돌아갑니다. 채널마다 정해진 기준을 넘는 것만 묻지 않고 파일로 남깁니다. 코드에 관한 교훈은 저장소에, 개인이 일하는 방식은 개인 파일에 적습니다. 적은 문장은 마지막 보고에 그대로 보여 줍니다. 기준을 넘는 것이 없으면 그냥 넘어갑니다. [ADR 0007](docs/adr/0007-retrospective-phase.md), [ADR 0017](docs/adr/0017-one-confirmation-before-build.md) 참고.
 
 </details>
 

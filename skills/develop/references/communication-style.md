@@ -85,7 +85,7 @@ The rule applies at every phase boundary:
 - **Pseudo-explanation.** Glossing an identifier with itself or a trivial rephrasing (`combineQuality(combineQuality 함수)`). Fix: name what the thing *does* or *represents*.
 - **Glossing the obvious.** `test(테스트) 를 import(임포트) 하고`. Fix: gloss only the table's "Yes" categories.
 - **Gloss inside code blocks.** Code blocks stay valid code; put the gloss in the surrounding prose (`위 시그니처에서 dirCos(방향 코사인 유사도) 인자는 그대로 유지됨.`, then the unglossed block).
-- **Gloss drift.** The same term glossed differently across sessions. If the glossary (`GLOSSARY.md` or `CONTEXT.md`) defines it, use the glossary's wording; if not, propose adding it during Retrospective Channel 3. Glossary terms: when in doubt, gloss the first occurrence in this response and skip later ones.
+- **Gloss drift.** The same term glossed differently across sessions. If the glossary (`GLOSSARY.md` or `CONTEXT.md`) defines it, use the glossary's wording; if not, add it during Retrospective Channel 3. Glossary terms: when in doubt, gloss the first occurrence in this response and skip later ones.
 
 ---
 
