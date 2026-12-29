@@ -23,6 +23,50 @@ Built on two pillars: **`/develop`** — a self-contained development orchestrat
 
 <br clear="right" />
 
+## Do you really need this?
+
+Maybe not. With a frontier model at high effort (Claude Opus class and up, or GPT Astra class, as of December 2026), a message with three things in it is often enough: **what you want, what to leave alone, and how you will know it works.** Tone and grammar don't matter, as long as all three are in there.
+
+```text
+I can never remember who paid the club fee. make me a page, just names and amounts.
+no login, it's only for me. what I typed has to still be there when I close it and come back.
+tell me how to open it when it's done
+```
+
+```text
+the save button worked yesterday, today I click it and nothing happens.
+tell me why first, in plain words, then fix it. only that, don't touch anything else.
+run the tests after, and tell me what to click so I can check it myself
+```
+
+```text
+the settings page is way too bright at night. add a dark mode switch.
+don't touch the light colors, don't install anything new. if it resets on refresh it's not done.
+show me screenshots of both when you're finished
+```
+
+```text
+the first screen is kinda boring. make me 3 totally different versions.
+I'm still deciding so keep them out of the real app.
+show me all 3, I'll pick one, then you delete the other two
+```
+
+Know what you want but not the rest? Add this line at the end.
+
+```text
+before you start, ask me anything you need to know, one question at a time, in plain words
+```
+
+**If spelling that out every time is hard or tedious, use `/develop`.** You can start with just `/develop add dark mode`. It asks for the missing parts one question at a time, each with a recommended answer, then shows you what was decided and waits for your OK before it builds. It only runs in a git repository that has a test runner.
+
+It can also help when you:
+
+- run a smaller model (Claude Sonnet, GPT Sol, GPT Luna) or a lower effort
+- want a second agent to review the work before it is called done
+- want decisions and rejected ideas written down in the repo
+
+This section is the author's experience and expectation, not a benchmark result.
+
 ## How `/develop` works
 
 One command runs the whole flow. Clarify settles what to build, Route picks one of four phase orders, and every run that builds code ends by keeping what the next run needs.
@@ -136,11 +180,11 @@ When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hi
 ### What every run holds to
 
 - **Relentless clarification, one question at a time**: each message asks the one or two decisions that matter most right now, each with why it matters and a recommended answer, and says how many are left; the 5-category ambiguity checklist must reach 0 items before Route.
-- **Strict TDD** — RED → GREEN → REFACTOR for every unit. No skipped tests, no commented-out tests, no "TODO: add test later". Tests must be falsifiable: name the production change that would break each one.
-- **Independent peer-review subagent** — fresh perspective on the diff, free from author recency bias, with a built-in 12-smell baseline and a 3-round fix-loop circuit breaker.
+- **Strict TDD** (except PROTOTYPE) — RED → GREEN → REFACTOR for every unit. No skipped tests, no commented-out tests, no "TODO: add test later". Tests must be falsifiable: name the production change that would break each one.
+- **Independent peer-review subagent** (except PROTOTYPE) — fresh perspective on the diff, free from author recency bias, with a built-in 12-smell baseline and a 3-round fix-loop circuit breaker.
 - **Autonomous where it's safe** — from Build through Verify, non-catastrophic calls are decided and logged as rulings instead of stalling the session; irreversible or security-sensitive decisions still stop and ask.
 - **Retrospective** — writes ADR / rule / glossary / `.out-of-scope/` / automated-check deposits when the session produced learnings worth keeping, and quotes the shared ones in the final report. Silent exit otherwise.
-- **Branch finish is explicit** — local merge / open PR / keep branch. Discard never appears on the menu: it runs only on explicit request, gated on typing the word `discard`.
+- **Branch finish is explicit** — local merge / open PR / keep branch. Write your choice in an instruction file such as `CLAUDE.md` and it follows that without asking, except for someone else's PR, a production branch, an irreversible step, or a failing check. Discard never appears on the menu: it runs only on explicit request, gated on typing the word `discard`.
 
 > Decision history: [ADR 0001](docs/adr/0001-self-contained-orchestrator.md) (self-contained), [ADR 0005](docs/adr/0005-forge-depth-references.md) (depth via references), [ADR 0006](docs/adr/0006-forge-route-expansion.md) (DIAGNOSE + PROTOTYPE), [ADR 0007](docs/adr/0007-retrospective-phase.md) (Retrospective).
 
@@ -177,7 +221,10 @@ In Claude Code, type `/develop` in place of `$jameskill:develop`.
 
 ## Requirements
 
-- [Codex CLI](https://developers.openai.com/codex) or [Claude Code](https://claude.ai/claude-code). `/develop` has no other dependencies.
+- [Codex CLI](https://developers.openai.com/codex) or [Claude Code](https://claude.ai/claude-code)
+- A project with a git repository and a test runner. If either is missing, `/develop` stops at its first step.
+
+No other skills or plugins are needed.
 
 ## Credits
 
