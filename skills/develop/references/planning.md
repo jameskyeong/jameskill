@@ -177,11 +177,11 @@ After Finish, do not delete the plan file from `docs/plans/`: it records how thi
 
 The Route → PLAN exit gate per the SKILL.md table:
 
-> **Route (PLAN only): plan file written, self-reviewed, and true to the confirmed playback.**
+> **Route (PLAN only): plan file written, self-reviewed, and true to the confirmed playback (or, Clarify skipped, confirmed by the user).**
 
 In evidence form:
 
-> Plan written at `docs/plans/<github-id>/<slug>.md`. Checked against the playback: `<no departures | the departure, and the user's answer on it>`.
+> Plan written at `docs/plans/<github-id>/<slug>.md`. Checked against the playback: `<no departures | the departure, and the user's answer on it | Clarify skipped: the user's confirmation of this plan, quoted>`.
 
 A departure is a change to data, flow, wording, looks or scope that the playback did not show. Ask about that point alone, not about the plan.
 

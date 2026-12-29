@@ -83,7 +83,7 @@ After the user confirms the playback, from **Build through Verify** (DIAGNOSE's 
 
 1. Irreversible or destructive actions (data deletion, force-push, dropping schema).
 2. Security-sensitive choices (auth, secrets, permissions).
-3. Side effects outside the working tree (external services, published artifacts), unless the user's standing instruction covers that exact step (see Finish).
+3. Side effects outside the working tree (external services, published artifacts).
 4. A plan or spec so broken that every path forward is a guess: re-Clarify, not a ruling.
 
 The Clarify confirmation belongs to the user and stays blocking. It is the only planned stop before Finish, apart from PROTOTYPE's user review.
@@ -132,12 +132,12 @@ Invoked with a plan file path (`docs/plans/<github-id>/*.md`) → skip Clarify a
 | **DIAGNOSE** | Bug-first: errors, "something is broken" | Reproduce → Minimize → Investigate → Fix → Regression-prevent |
 | **PROTOTYPE** | Throwaway exploration: "which design fits" | Prototype branch → user review → Discard or Promote |
 
-**Ratchet, upgrades only.** One route at a time. When in doubt, take the heavier route. "Small" measures the change and the repo, not your familiarity: an unfamiliar codebase or a new project is heavier by definition. A DIRECT run that uncovers hidden dependencies, shared state, or a growing task list stops at a clean point, keeps the work, writes the plan file for the rest (carrying over the run file's log), and continues. State every route change out loud. PRD-scale work is unsupported: suggest a PRD in `docs/prd/` and several sessions.
+**Ratchet, upgrades only.** One route at a time. When in doubt, take the heavier route; wanting to skip its ceremony is itself the doubt. "Small" measures the change and the repo, not your familiarity: an unfamiliar codebase or a new project is heavier by definition. A DIRECT run that uncovers hidden dependencies, shared state, or a growing task list stops at a clean point, keeps the work, writes the plan file for the rest (carrying over the run file's log), and continues. State every route change out loud. PRD-scale work is unsupported: suggest a PRD in `docs/prd/` and several sessions.
 
 **DIRECT:** proceed to Build.
 
 **PLAN:**
-1. Write `docs/plans/<github-id>/<slug>.md` from the template in `references/planning.md`. Steps record decisions, not code; `## Review focus` names implied inputs; self-review inline, never by subagent. Say where the plan is and go on without approval. A plan that departs from the playback goes back to the user on that point alone.
+1. Write `docs/plans/<github-id>/<slug>.md` from the template in `references/planning.md`. Steps record decisions, not code; `## Review focus` names implied inputs; self-review inline, never by subagent. Say where the plan is and go on without approval (Clarify skipped: confirm it once). A plan that departs from the playback goes back to the user on that point alone.
 2. Docs checkpoint: commit uncommitted docs (glossary, ADRs, plan) as `docs: capture context for <feature>`; its SHA is the plan's `BASE:`.
 3. Execute tasks in dependency order, each a full Build cycle; re-read the task's section first and log its completion in `## Progress`. When a task goes off plan: the code is wrong → debug it; the plan is wrong and the smallest fix that satisfies the spec is clear → `Ruling:`, update the plan file, continue; every path a guess, or a stop class → stop and ask. A scope addition is always a question.
 

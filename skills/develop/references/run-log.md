@@ -5,7 +5,7 @@ Every run keeps one log on disk. Conversation memory does not survive compaction
 **Where it lives.**
 
 - **PLAN:** the plan file's `## Progress` section, appended from Build on and committed with each task. Everything above `## Progress` is the contract and changes only through a recorded plan update.
-- **Other routes:** the **run file**, `$(git rev-parse --git-dir)/develop/<slug>.md`: untracked, so it never lands in a commit, yet on disk, so it survives compaction and a new session. Its first lines are `BASE: <sha>` and the approved Clarify playback (the spec the reviewer reads).
+- **Other routes:** the **run file**, `$(git rev-parse --git-dir)/develop/<slug>.md`: untracked, so it never lands in a commit, yet on disk, so it survives compaction and a new session. Its first lines are `BASE: <sha>` and the approved Clarify playback, or the request itself when Clarify was skipped (the spec the reviewer reads).
 - **Ratchet upgrade (DIRECT → PLAN):** copy the run file's lines into the new plan's `## Progress` first, so the report keeps the rulings made before the upgrade.
 
 **Log lines**, one per event:

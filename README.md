@@ -124,7 +124,7 @@ When in doubt, `/develop` takes the heavier route. A DIRECT run that turns up hi
 | **DIRECT** | Small contained change. 1-4 commits, tightly-grouped files. | Build → Peer-review → Verify → Retrospective → Finish | Skips plan file. No ceremony for a one-shot change. |
 | **PLAN** | Medium feature. 5-15 commits, 2-4 files with shared state. | Plan file → sequential Build | Plan file becomes the contract; cross-session pickup runs off it. |
 | **DIAGNOSE** | Bug-first work. Reproduction steps, error messages, "it's broken". | Reproduce → Minimize → Investigate → Fix → Regression-prevent | The reproduction test is written *first* and stays in the suite as the regression net. |
-| **PROTOTYPE** | Throwaway exploration. "How should this look", "try a few approaches". | Time-boxed variations (relaxed TDD) → user reviews → Discard or Promote | TDD is intentionally relaxed. Prototype code parks under `prototype/<name>` as a primary source — never merged. Promote = restart as a fresh PLAN run, not a graduation. |
+| **PROTOTYPE** | Throwaway exploration. "How should this work", "try a few approaches". | Time-boxed variations (relaxed TDD) → user reviews → Discard or Promote | TDD is intentionally relaxed. Prototype code parks under `prototype/<name>` as a primary source — never merged. Promote = restart as a fresh PLAN run, not a graduation. |
 
 </details>
 

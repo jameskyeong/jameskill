@@ -69,7 +69,7 @@ The exit code, the summary line, and every search hit are what "read the output"
 - **Acceptable:** "Ambiguity checklist after iteration 3: 0 items. Playback shown (3 decided by you, 2 my calls, 1 review focus). User confirmed: 'yes, proceed.'"
 
 ### Route (PLAN only)
-- **Verify:** plan file path, and the plan compared with the confirmed playback.
+- **Verify:** plan file path, and the plan compared with the confirmed playback. When Clarify was skipped: the user's confirmation of the plan, quoted.
 - **Forbidden:** "the plan looks reasonable."
 - **Acceptable:** "Plan written at `docs/plans/<github-id>/<slug>.md`. Checked against the playback: no departures."
 
